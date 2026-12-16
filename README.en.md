@@ -12,7 +12,7 @@ Multi-account switcher for `agy`: keep several Google accounts in a local pool a
 >
 > **`ags` now makes zero Google API requests.** It only moves credentials around locally.
 >
-> After upgrading, `ags serve` / `ags daemon` / `ags login` / `ags probe` will report "unknown command" — that is not a bug. If you need the old features, stay on `v0.9.7`.
+> After upgrading, `ags serve` / `ags daemon` / `ags login` / `ags probe` / `ags usage` will report "unknown command" — that is not a bug. If you need the old features, stay on `v0.9.7`.
 
 ## Install
 

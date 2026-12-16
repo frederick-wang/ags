@@ -12,7 +12,7 @@
 >
 > **现在 `ags` 不发任何 Google API 请求**，只做本地凭据搬运。
 >
-> 升级后 `ags serve` / `ags daemon` / `ags login` / `ags probe` 会报「未知命令」——这不是 bug。需要旧功能请回到 `v0.9.7`。
+> 升级后 `ags serve` / `ags daemon` / `ags login` / `ags probe` / `ags usage` 会报「未知命令」——这不是 bug。需要旧功能请回到 `v0.9.7`。
 
 ## 安装
 
