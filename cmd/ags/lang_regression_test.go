@@ -41,9 +41,9 @@ func TestStripLangFlag(t *testing.T) {
 		want []string
 	}{
 		{[]string{"-lang", "en", "--help"}, []string{"--help"}},
-		{[]string{"--lang=ja", "usage"}, []string{"usage"}},
+		{[]string{"--lang=ja", "list"}, []string{"list"}},
 		{[]string{"-lang=zh"}, []string{}},
-		{[]string{"-v", "-lang", "en", "usage"}, []string{"-v", "usage"}},
+		{[]string{"-v", "-lang", "en", "status"}, []string{"-v", "status"}},
 		// 没有 -lang 时原样返回
 		{[]string{"--print", "hi"}, []string{"--print", "hi"}},
 		// `--` 之后全归 agy，里面的 -lang 不能被摘
@@ -83,7 +83,7 @@ func TestUsageTextSwitch(t *testing.T) {
 	}
 
 	// 帮助里必须列出全部现存子命令，否则用户找不到入口。
-	for _, cmd := range []string{"add", "list", "status", "drop", "usage", "use"} {
+	for _, cmd := range []string{"add", "list", "status", "drop", "use"} {
 		if !strings.Contains(zh, cmd) {
 			t.Errorf("中文帮助缺子命令 %q", cmd)
 		}
@@ -92,19 +92,14 @@ func TestUsageTextSwitch(t *testing.T) {
 		}
 	}
 
-	// v0.10 砍掉的子命令不许再出现在帮助里 —— 否则用户会去敲一个不存在的命令。
-	for _, gone := range []string{"probe", "login", "daemon", "serve"} {
+	// 已砍掉的子命令不许再出现在帮助里 —— 否则用户会去敲一个不存在的命令。
+	for _, gone := range []string{"probe", "login", "daemon", "serve", "usage"} {
 		if strings.Contains(zh, gone) {
 			t.Errorf("中文帮助仍提到已删除的 %q", gone)
 		}
 		if strings.Contains(en, gone) {
 			t.Errorf("英文帮助仍提到已删除的 %q", gone)
 		}
-	}
-
-	// 额度改由官方客户端查询，帮助必须给出正确用法。
-	if !strings.Contains(zh, `agy -p "/usage"`) {
-		t.Error("中文帮助缺 agy -p \"/usage\" 用法")
 	}
 }
 
@@ -115,10 +110,13 @@ func TestUsageTextAllLanguagesWellFormed(t *testing.T) {
 		if strings.Count(body, "\n") < 10 {
 			t.Errorf("%s 的帮助太短，可能没写完:\n%s", lang, body)
 		}
-		for _, cmd := range []string{"usage", "add", "use"} {
+		for _, cmd := range []string{"add", "list", "use"} {
 			if !strings.Contains(body, cmd) {
 				t.Errorf("%s 的帮助缺子命令 %q", lang, cmd)
 			}
+		}
+		if strings.Contains(body, "usage") {
+			t.Errorf("%s 的帮助仍提到已删除的 usage", lang)
 		}
 	}
 }

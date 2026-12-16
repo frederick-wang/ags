@@ -62,22 +62,7 @@ ags use B           # write B's credentials into the system Keyring
 ags                 # or open the picker and press enter on one
 ```
 
-Restart `agy` afterwards (`/resume` restores an interactive session).
-
-## Quota
-
-`ags` does not query quota. **The official client asks; `ags` only renders its output:**
-
-```sh
-# pipe
-agy -p "/usage" --output-format json | ags usage
-
-# or keep it on disk first
-agy -p "/usage" --output-format json > u.json
-ags usage -file u.json
-```
-
-Inside an interactive session you can also just type `/usage` in agy.
+Restart `agy` afterwards (`/resume` restores an interactive session). To check quota, run `/usage` inside `agy` or `agy -p "/usage"` directly.
 
 ## Commands
 
@@ -90,14 +75,12 @@ Inside an interactive session you can also just type `/usage` in agy.
 | `ags status` | Current Keyring identity and pool state |
 | `ags use <name>` | Write a pool account into the Keyring (offline) |
 | `ags drop <name>` | Remove an account from the pool |
-| `ags usage [-file PATH]` | Parse `agy -p "/usage"` JSON (offline) |
 
 ## Common options
 
 ```sh
 ags -lang en                       # switch language (en / zh / ja)
 ags --print 'hi'                   # agy flags pass straight through (also after --)
-ags usage -file u.json             # read from a file; without -file it reads stdin
 ```
 
 ## Compliance
@@ -111,7 +94,6 @@ Google Antigravity Additional Terms of Service, section 6:
 | Action | Network? |
 | --- | --- |
 | `ags` (picker) / `add` / `list` / `status` / `drop` / `use` | **No** — local pool and system Keyring only |
-| `ags usage` | **No** — it only parses text you feed it |
 | `ags <agy flags>` | agy itself goes online (it is the official client) |
 
 The only remaining argument is about multi-account rotation itself; that is no longer something the tool does technically — but at least this tool no longer touches any Google API.

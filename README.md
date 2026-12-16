@@ -62,36 +62,7 @@ ags use B           # 把 B 的凭据写进系统 Keyring
 ags                 # 或者直接进选择器，挑一个回车
 ```
 
-切完重启 `agy`（交互式会话执行 `/resume` 恢复）。
-
-## 看额度
-
-`ags` 不查额度。**查询由官方客户端负责，`ags` 只把它的输出渲染成表**：
-
-```sh
-# 管道
-agy -p "/usage" --output-format json | ags usage
-
-# 或落盘再看
-agy -p "/usage" --output-format json > u.json
-ags usage -file u.json
-```
-
-交互式会话里也可以直接在 agy 敲 `/usage`。
-
-输出会按组排好（GEMINI → 其它 → Argon），每个窗口一条进度条 + 一个状态行：
-
-```text
-GEMINI MODELS
-
-  Weekly Limit Remaining
-  [████████████████░░░░░░░░] 65.85%
-  Quota available
-
-  Five Hour Limit Remaining
-  [██████████░░░░░░░░░░░░░░] 42.80%
-  Quota available
-```
+切完重启 `agy`（交互式会话执行 `/resume` 恢复）。查看额度可直接在 `agy` 中运行 `/usage` 或 `agy -p "/usage"`。
 
 ## 命令
 
@@ -104,14 +75,12 @@ GEMINI MODELS
 | `ags status` | 当前 Keyring 身份与池状态 |
 | `ags use <name>` | 把池里的账号写进 Keyring（离线） |
 | `ags drop <name>` | 从池中移除账号 |
-| `ags usage [-file PATH]` | 解析 `agy -p "/usage"` 的 JSON（离线） |
 
 ## 常用选项
 
 ```sh
 ags -lang en                       # 切语言（en / zh / ja）
 ags --print 'hi'                   # agy 参数直接透传（`--` 之后也行）
-ags usage -file u.json             # 从文件读；不给 -file 则读 stdin
 ```
 
 ## 合规边界
@@ -125,7 +94,6 @@ ags usage -file u.json             # 从文件读；不给 -file 则读 stdin
 | 操作 | 出网？ |
 | --- | --- |
 | `ags`（选择器）/ `add` / `list` / `status` / `drop` / `use` | **否** —— 只读写本地池与系统 Keyring |
-| `ags usage` | **否** —— 只解析你喂给它的文本 |
 | `ags <agy 参数>` | 由 agy 自己出网（那是官方客户端） |
 
 剩下的唯一争议点是「多账号轮换」本身；那已经不是技术层面能定性的问题，但至少这个工具本身不再触碰任何 Google API。

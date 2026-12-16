@@ -4,7 +4,6 @@
 //   - 账号池私有持久化（目录 0700、文件 0600）
 //   - 从系统 Keyring 捕获官方 agy 已签发的凭据（ags add）
 //   - 一条命令把池里的账号写回 Keyring（ags use / ags）
-//   - 额度只解析 agy 自己打印的文本（ags usage），不自己查
 //   - 终端界面支持中/英/日三语，按 locale 自动选择
 package main
 
@@ -53,8 +52,6 @@ func main() {
 		err = cmdStatus(args)
 	case "drop":
 		err = cmdDrop(args)
-	case "usage":
-		err = cmdUsage(args)
 	case "use":
 		err = cmdUse(args)
 	case "tui":
@@ -128,7 +125,7 @@ func locateLangFlag(args []string) (idx int, value string) {
 
 // stripLangFlag 从参数里摘掉 -lang（连同它的值），其余顺序保持不变。
 //
-// 摘掉而不是跳过：`ags -lang en usage` 里，`-lang en` 不能被留给 usage
+// 摘掉而不是跳过：`ags -lang en list` 里，`-lang en` 不能被留给 list
 // 子命令（它不认识），更不能透传给 agy。
 func stripLangFlag(args []string) []string {
 	idx, _ := locateLangFlag(args)

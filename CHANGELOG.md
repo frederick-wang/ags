@@ -3,6 +3,11 @@
 本项目遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，
 版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [Unreleased]
+
+### Removed
+- 移除 `ags usage`（`-file` / 管道 JSON 解析与进度条渲染），`ags` 精简为纯账号切换器；查额度直接使用官方 `agy`（`/usage` 或 `agy -p "/usage"`）。
+
 ## [v0.10.0] - 2026-11-28
 
 **破坏性变更**：`ags` 收缩为纯本地账号切换器，不再访问任何 Google API。

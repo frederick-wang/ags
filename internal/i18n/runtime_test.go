@@ -50,7 +50,7 @@ func TestTrfFormatsPlaceholders(t *testing.T) {
 	resetLang(t)
 	for _, lang := range Supported() {
 		SetLang(lang)
-		got := Trf("usage.account", "a@example.com")
+		got := Trf("use.switched", "work", "a@example.com")
 		if strings.Contains(got, "%!") {
 			t.Errorf("%s: Trf 输出含格式化错误: %q", lang, got)
 		}
@@ -69,7 +69,7 @@ func TestConcurrentAccess(t *testing.T) {
 		go func() {
 			defer wg.Done()
 			for j := 0; j < 200; j++ {
-				_ = Tr("usage.available")
+				_ = Tr("use.restart")
 				_ = Current()
 			}
 		}()

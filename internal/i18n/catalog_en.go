@@ -19,11 +19,6 @@ Commands:
   status   show the current Keyring identity and pool state
   drop     remove an account from the pool
   use      write a pool account into the Keyring (offline: no quota check, no refresh)
-  usage    parse agy -p "/usage" JSON output (offline)
-
-Quota (the official client asks; ags only renders):
-  agy -p "/usage" --output-format json | ags usage
-  agy -p "/usage" --output-format json > u.json && ags usage -file u.json
 
 Run "<command> -h" for per-command flags.
 `,
@@ -92,28 +87,6 @@ Run "<command> -h" for per-command flags.
 	"use.restart":  "restart agy to apply (run /resume in an interactive session)",
 
 	// ---- usage ----
-	"usage.account":       "Account: %s",
-	"usage.noGroups":      "no quota groups found (upstream may have changed the API, or the UA is stale)",
-	"usage.parseSource":   "source: %s (official agy output, parsed locally)",
-	"usage.parseStdin":    "stdin",
-	"usage.noStdin":       "no input: pipe agy output in, or use -file.\n  e.g. agy -p \"/usage\" --output-format json | ags usage",
-	"usage.parseFail":     "failed to parse agy output: %w",
-	"usage.parseEmpty":    "no quota groups in input: make sure this is the output of agy -p \"/usage\" --output-format json",
-	"usage.parseReadFail": "failed to read input: %w",
-	"usage.window5h":      "Five Hour Limit Remaining",
-	"usage.windowWeekly":  "Weekly Limit Remaining",
-	"usage.available":     "Quota available",
-	"usage.unknown":       "Quota unknown",
-	"usage.refreshesIn":   "Refreshes in %s",
-	"usage.refreshesSoon": "Refreshes soon",
-
-	// Duration fragments. English pluralises, so keep the "s" form and let
-	// the odd "1 hours" through: it is a countdown, not prose.
-	"usage.durDaysHours": "%dd %dh",
-	"usage.durDays":      "%dd",
-	"usage.durHoursMins": "%dh %dm",
-	"usage.durHours":     "%dh",
-	"usage.durMins":      "%dm",
 
 	// ---- tui ----
 	"tui.pickHdr":     "pick the account to switch to:",
@@ -138,11 +111,8 @@ Run "<command> -h" for per-command flags.
 	"flag.upstream":     "CloudCode upstream base URL",
 	"flag.usageTimeout": "per-account quota query timeout",
 	"flag.compact":      "single-line compact output (for scripts/pipes)",
-	"flag.parseFile":    "with -parse: read from a file; empty or - reads stdin",
 
 	// ---- quota ----
-	// ---- keys missed earlier (caught by TestAllUsedKeysExist) ----
-	"usage.noArgs": "usage takes no positional arguments",
 	// ---- low-level errors (the ones users may need to act on) ----
 	"keyring.noEntry":         "no service=%s / username=%s entry in keyring (not signed in to agy yet?)",
 	"keyring.readFail":        "failed to read keyring: %w",

@@ -18,11 +18,6 @@ var zhCatalog = map[string]string{
   status   显示当前 Keyring 身份与账号池状态
   drop     从池中移除指定账号
   use      把池里的账号写进 Keyring（离线，不验额、不续期）
-  usage    解析 agy -p "/usage" 的 JSON 输出（离线）
-
-看额度（由官方客户端负责查询，ags 只做渲染）:
-  agy -p "/usage" --output-format json | ags usage
-  agy -p "/usage" --output-format json > u.json && ags usage -file u.json
 
 各命令用 "<命令> -h" 查看参数。
 `,
@@ -91,27 +86,6 @@ var zhCatalog = map[string]string{
 	"use.restart":  "请重启 agy 生效（交互式会话执行 /resume 恢复）",
 
 	// ---- usage ----
-	"usage.account":       "Account: %s",
-	"usage.noGroups":      "未找到任何额度组（上游可能改接口或 UA 已过期）",
-	"usage.parseSource":   "来源: %s（agy 官方输出，本地解析）",
-	"usage.parseStdin":    "stdin",
-	"usage.noStdin":       "没有输入：把 agy 的输出管道进来，或用 -file 指定文件。\n  例: agy -p \"/usage\" --output-format json | ags usage",
-	"usage.parseFail":     "解析 agy 输出失败: %w",
-	"usage.parseEmpty":    "输入里没有额度组：确认这是 agy -p \"/usage\" --output-format json 的输出",
-	"usage.parseReadFail": "读取输入失败: %w",
-	"usage.window5h":      "五小时额度剩余",
-	"usage.windowWeekly":  "每周额度剩余",
-	"usage.available":     "额度可用",
-	"usage.unknown":       "额度未知",
-	"usage.refreshesIn":   "将于 %s 后刷新",
-	"usage.refreshesSoon": "即将刷新",
-
-	// 时长片段：中英日的数量词差异很大，必须按片段拼，不能整句替换。
-	"usage.durDaysHours": "%d天%d小时",
-	"usage.durDays":      "%d天",
-	"usage.durHoursMins": "%d小时%d分",
-	"usage.durHours":     "%d小时",
-	"usage.durMins":      "%d分",
 
 	// ---- tui ----
 	"tui.pickHdr":     "选择要切到的账号：",
@@ -136,11 +110,8 @@ var zhCatalog = map[string]string{
 	"flag.upstream":     "CloudCode 上游地址",
 	"flag.usageTimeout": "每个账号的额度查询超时",
 	"flag.compact":      "单行紧凑输出（脚本/管道用）",
-	"flag.parseFile":    "配合 -parse：从文件读取；留空或 - 读 stdin",
 
 	// ---- 额度 ----
-	// ---- 之前漏掉的 key（由 TestAllUsedKeysExist 抓出）----
-	"usage.noArgs": "usage 不接受位置参数",
 	// ---- 底层错误（用户可能需要行动的那些）----
 	"keyring.noEntry":         "keyring 中没有 service=%s / username=%s 条目（是否尚未在 agy 登录？）",
 	"keyring.readFail":        "读取 keyring 失败: %w",

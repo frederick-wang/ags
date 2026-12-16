@@ -19,11 +19,6 @@ var jaCatalog = map[string]string{
   status   現在の Keyring 身元とプール状態
   drop     プールからアカウントを削除
   use      プールのアカウントを Keyring に書き込む（オフライン: 確認も更新もしません）
-  usage    agy -p "/usage" の JSON 出力を解析（オフライン）
-
-クォータ（照会は公式クライアント、ags は描画のみ）:
-  agy -p "/usage" --output-format json | ags usage
-  agy -p "/usage" --output-format json > u.json && ags usage -file u.json
 
 各コマンドの引数は "<コマンド> -h" で確認できます。
 `,
@@ -92,27 +87,6 @@ var jaCatalog = map[string]string{
 	"use.restart":  "agy を再起動してください（対話セッションでは /resume で復帰）",
 
 	// ---- usage ----
-	"usage.account":       "Account: %s",
-	"usage.noGroups":      "クォータグループが見つかりません（上流の API 変更、または UA が古い可能性）",
-	"usage.parseSource":   "取得元: %s（agy 公式出力をローカルで解析）",
-	"usage.parseStdin":    "stdin",
-	"usage.noStdin":       "入力がありません: agy の出力をパイプするか -file を指定してください。\n  例: agy -p \"/usage\" --output-format json | ags usage",
-	"usage.parseFail":     "agy 出力の解析に失敗しました: %w",
-	"usage.parseEmpty":    "クォータグループがありません: agy -p \"/usage\" --output-format json の出力か確認してください",
-	"usage.parseReadFail": "入力の読み取りに失敗しました: %w",
-	"usage.window5h":      "5時間リミットの残量",
-	"usage.windowWeekly":  "週間リミットの残量",
-	"usage.available":     "クォータあり",
-	"usage.unknown":       "クォータ不明",
-	"usage.refreshesIn":   "%s 後にリセット",
-	"usage.refreshesSoon": "まもなくリセット",
-
-	// 長さの断片。日本語は助数詞が異なるため、文単位ではなく断片で結合する。
-	"usage.durDaysHours": "%d日%d時間",
-	"usage.durDays":      "%d日",
-	"usage.durHoursMins": "%d時間%d分",
-	"usage.durHours":     "%d時間",
-	"usage.durMins":      "%d分",
 
 	// ---- tui ----
 	"tui.pickHdr":     "切り替えるアカウントを選択:",
@@ -137,11 +111,8 @@ var jaCatalog = map[string]string{
 	"flag.upstream":     "CloudCode 上流のベース URL",
 	"flag.usageTimeout": "アカウントごとのクォータ照会タイムアウト",
 	"flag.compact":      "1 行のコンパクト出力（スクリプト/パイプ用）",
-	"flag.parseFile":    "-parse と併用：ファイルから読み込み。空または - で stdin",
 
 	// ---- クォータ ----
-	// ---- 以前漏れていた key（TestAllUsedKeysExist が検出）----
-	"usage.noArgs": "usage は位置引数を取りません",
 	// ---- 低レベルエラー（ユーザーの対応が必要なもの）----
 	"keyring.noEntry":         "keyring に service=%s / username=%s の項目がありません（agy に未ログイン？）",
 	"keyring.readFail":        "keyring の読み取りに失敗しました: %w",
